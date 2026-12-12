@@ -36,6 +36,9 @@ namespace Microsoft.ImageWatch
                     typeof(WatchedImageD3D11Resource));
             }
 
+            AddImage(@"cv::cuda::GpuMat(\W|$)", "cv::cuda::GpuMat",
+                typeof(WatchedImageGpuMat));
+
             // add internal user types
             AddUserTypes(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), overrideName: null);
 

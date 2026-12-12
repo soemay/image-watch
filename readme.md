@@ -32,3 +32,16 @@ Components
 
 Project Test/ConsoleApplication1 is provided as a sample OpenCV application to manually test Image Watch functionality on.
 Once its required dependencies are acquired (e.g., through vcpkg), it can be added to the solution build via "Build" > "Configuration Manager".
+
+## OpenCV CUDA images
+
+Image Watch can visualize `cv::cuda::GpuMat` objects. The GPU pixels are not
+copied when locals are enumerated or when only the matrix metadata is read.
+Adding an actively displayed `GpuMat` to Image Watch, expanding its preview, or
+refreshing it performs a blocking `cudaMemcpy2D()` into a temporary host
+buffer in the paused debuggee. The buffer is released after Image Watch copied
+the pixels.
+
+Function evaluation and OpenCV debug symbols must be available for the
+download to work. The transfer can report failure when the CUDA context is
+invalid or if the debugger cannot evaluate `cudaMemcpy2D()`.

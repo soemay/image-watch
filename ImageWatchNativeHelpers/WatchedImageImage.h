@@ -13,6 +13,7 @@ namespace Microsoft
 		public:
 			void Initialize(String^ objectPointerType, UInt64 objectAddress,
 				Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ inspectionContext,
+				Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ gpuInspectionContext,
 				Microsoft::VisualStudio::Debugger::CallStack::DkmStackWalkFrame^ frame,
 				Microsoft::VisualStudio::Debugger::DkmProcess^ process);
 			
@@ -20,6 +21,10 @@ namespace Microsoft
 			property String^ ObjectPointerType { String^ get(); }
 			property UInt64 ObjectAddress { UInt64 get(); }
 			property Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ InspectionContext
+			{
+				Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ get();
+			}
+			property Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ GpuInspectionContext
 			{
 				Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ get();
 			}
@@ -34,6 +39,7 @@ namespace Microsoft
 			String^ objectPointerType_;
 			UInt64 objectAddress_;
 			Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ inspectionContext_;
+			Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ gpuInspectionContext_;
 			Microsoft::VisualStudio::Debugger::CallStack::DkmStackWalkFrame^ frame_;
 			Microsoft::VisualStudio::Debugger::DkmProcess^ process_;
 		};

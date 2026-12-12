@@ -98,6 +98,9 @@
     <ClInclude Include="WatchedImageFlipOps.h">
       <Filter>Header Files\Operators</Filter>
     </ClInclude>
+    <ClInclude Include="WatchedImageGpuMat.h">
+      <Filter>Header Files\Images</Filter>
+    </ClInclude>
     <ClInclude Include="ElFormatStringArg.h">
       <Filter>Header Files\Args</Filter>
     </ClInclude>
@@ -168,6 +171,9 @@
     </ClCompile>
     <ClCompile Include="WatchedImageFlipOps.cpp">
       <Filter>Source Files\Operators</Filter>
+    </ClCompile>
+    <ClCompile Include="WatchedImageGpuMat.cpp">
+      <Filter>Source Files\Images</Filter>
     </ClCompile>
     <ClCompile Include="ElFormatStringArg.cpp">
       <Filter>Source Files\Args</Filter>

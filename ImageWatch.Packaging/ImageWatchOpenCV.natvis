@@ -11,41 +11,111 @@
 
   <Type Name="cv::Mat">
     <AlternativeType Name="cv::Mat_&lt;*&gt;"/>
-    <DisplayString Condition="(flags&amp;7)==0">{{UINT8, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==1">{{INT8, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==2">{{UINT16, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==3">{{INT16, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==4">{{INT32, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==5">{{FLOAT32, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==6">{{FLOAT64, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
-    <DisplayString Condition="(flags&amp;7)==7">{{USER, {((flags&amp;0xfff)&gt;&gt;3)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==0">{{UINT8, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==1">{{INT8, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==2">{{UINT16, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==3">{{INT16, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==4">{{INT32, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==5">{{FLOAT32, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==6">{{FLOAT64, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==7">{{FLOAT16, {((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==8">{{BFLOAT16, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==9">{{BOOL, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==10">{{UINT64, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==11">{{INT64, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==12">{{UINT32, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==13">{{USER, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
     <Expand>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==0">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==0">
         <DisplayString>UINT8</DisplayString>
       </Synthetic>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==1">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==1">
         <DisplayString>INT8</DisplayString>
       </Synthetic>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==2">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==2">
         <DisplayString>UINT16</DisplayString>
       </Synthetic>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==3">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==3">
         <DisplayString>INT16</DisplayString>
       </Synthetic>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==4">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==4">
         <DisplayString>INT32</DisplayString>
       </Synthetic>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==5">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==5">
         <DisplayString>FLOAT32</DisplayString>
       </Synthetic>
-      <Synthetic Name="[type]" Condition="(flags&amp;7)==6">
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==6">
         <DisplayString>FLOAT64</DisplayString>
       </Synthetic>
-      <Item Name="[channels]">((flags&amp;0xfff)&gt;&gt;3)+1</Item>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(step)&gt;=40?31:7))==7">
+        <DisplayString>FLOAT16</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="sizeof(step)&gt;=40&amp;&amp;(flags&amp;31)==9">
+        <DisplayString>UINT8</DisplayString>
+      </Synthetic>
+      <Item Name="[channels]">((flags&amp;0xfff)&gt;&gt;(sizeof(step)&gt;=40?5:3))+1</Item>
       <Item Name="[width]">cols</Item>
       <Item Name="[height]">rows</Item>
       <Item Name="[data]">data</Item>
       <Item Name="[stride]">step.p[0]</Item>
+    </Expand>
+  </Type>
+
+  <!-- OpenCV cv::cuda::GpuMat -->
+
+  <Type Name="cv::cuda::GpuMat">
+    <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
+  </Type>
+
+  <Type Name="cv::cuda::GpuMat">
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==0">{{GPU UINT8, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==1">{{GPU INT8, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==2">{{GPU UINT16, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==3">{{GPU INT16, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==4">{{GPU INT32, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==5">{{GPU FLOAT32, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==6">{{GPU FLOAT64, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==7">{{GPU FLOAT16, {((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==8">{{GPU BFLOAT16, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==9">{{GPU BOOL, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==10">{{GPU UINT64, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==11">{{GPU INT64, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==12">{{GPU UINT32, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==13">{{GPU USER, {((flags&amp;0xfff)&gt;&gt;5)+1} x {cols} x {rows}}}</DisplayString>
+    <DisplayString>{{GPU matrix, {cols} x {rows}}}</DisplayString>
+    <Expand>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==0">
+        <DisplayString>UINT8</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==1">
+        <DisplayString>INT8</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==2">
+        <DisplayString>UINT16</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==3">
+        <DisplayString>INT16</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==4">
+        <DisplayString>INT32</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==5">
+        <DisplayString>FLOAT32</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==6">
+        <DisplayString>FLOAT64</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="(flags&amp;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?31:7))==7">
+        <DisplayString>FLOAT16</DisplayString>
+      </Synthetic>
+      <Synthetic Name="[type]" Condition="sizeof(((cv::Mat*)0)-&gt;step)&gt;=40&amp;&amp;(flags&amp;31)==9">
+        <DisplayString>UINT8</DisplayString>
+      </Synthetic>
+      <Item Name="[channels]">((flags&amp;0xfff)&gt;&gt;(sizeof(((cv::Mat*)0)-&gt;step)&gt;=40?5:3))+1</Item>
+      <Item Name="[width]">cols</Item>
+      <Item Name="[height]">rows</Item>
+      <Item Name="[data]">data</Item>
+      <Item Name="[stride]">step</Item>
     </Expand>
   </Type>
 

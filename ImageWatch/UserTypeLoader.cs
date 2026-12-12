@@ -240,19 +240,18 @@ namespace Microsoft.ImageWatch
                 foreach (var tn in typeNames)
                     Log(string.Format("-> Registering {0}", tn));
 
-                bool inUse = false;
-                foreach (var n in typeNames)
+                typeNames = typeNames.Where(n =>
                 {
-                    if (res.Contains(n) ||
-                        existingNamesRegex.Any(r => Regex.IsMatch(n, r)))
+                    bool inUse = res.Contains(n) ||
+                        existingNamesRegex.Any(r => Regex.IsMatch(n, r));
+                    if (inUse)
                     {
                         Log(string.Format(
-                            "ERROR: Type name {0} already in use", n));
-                        inUse = true;
+                            "Type name {0} already registered internally; skipping",
+                            n));
                     }
-                }                
-                if (inUse)
-                    continue;
+                    return !inUse;
+                }).ToArray();
 
                 var existingNames = res.ToLookup(s => s);
                 if (typeNames.Any(tn => existingNames.Contains(tn)))
@@ -261,6 +260,9 @@ namespace Microsoft.ImageWatch
                         typeNames.First(tn => existingNames.Contains(tn))));
                     continue;
                 }
+
+                if (typeNames.Length == 0)
+                    continue;
 
                 if (typeNames.Any(tn => !IsTypenameValid(tn)))
                 {

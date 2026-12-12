@@ -61,6 +61,14 @@ namespace Microsoft.ImageWatch.Interface
             }
         }
 
+        public DkmInspectionContext GpuInspectionContext
+        {
+            get
+            {
+                return gpuInspectionContext_;
+            }
+        }
+
         private DkmProcess process_;
         public DkmProcess Process
         {
@@ -72,6 +80,7 @@ namespace Microsoft.ImageWatch.Interface
 
         private DkmInspectionSession inspectionSession_;
         private DkmInspectionContext inspectionContext_;
+        private DkmInspectionContext gpuInspectionContext_;
         private DkmStackWalkFrame frame_;
 
         public DkmInspectionContext InspectionContext
@@ -95,6 +104,7 @@ namespace Microsoft.ImageWatch.Interface
             inspectionSession_?.Close();
             inspectionSession_ = null;
             inspectionContext_ = null;
+            gpuInspectionContext_ = null;
             frame_ = null;
         }
 
@@ -102,6 +112,7 @@ namespace Microsoft.ImageWatch.Interface
         {
             process_ = null;
             inspectionContext_ = null;
+            gpuInspectionContext_ = null;
             frame_ = null;
 
             try
@@ -149,6 +160,17 @@ namespace Microsoft.ImageWatch.Interface
                     DkmEvaluationFlags.TreatAsExpression | DkmEvaluationFlags.NoSideEffects | DkmEvaluationFlags.ForceRealFuncEval,
                     DkmFuncEvalFlags.None, Radix: 10, language, ReturnValue: null, AdditionalVisualizationData: null,
                     AdditionalVisualizationDataPriority: DkmCompiledVisualizationDataPriority.None, ReturnValues: null, symbolsConnection);
+                try
+                {
+                    gpuInspectionContext_ = DkmInspectionContext.Create(inspectionSession_, instructionAddress.RuntimeInstance, sf2.Thread, 30000,
+                        DkmEvaluationFlags.TreatAsExpression | DkmEvaluationFlags.ForceRealFuncEval,
+                        DkmFuncEvalFlags.None, Radix: 10, language, ReturnValue: null, AdditionalVisualizationData: null,
+                        AdditionalVisualizationDataPriority: DkmCompiledVisualizationDataPriority.None, ReturnValues: null, symbolsConnection);
+                }
+                catch (Exception)
+                {
+                    gpuInspectionContext_ = null;
+                }
                 frame_ = sf2;
             }
             catch (Exception)
@@ -157,6 +179,7 @@ namespace Microsoft.ImageWatch.Interface
                 inspectionSession_?.Close();
                 inspectionSession_ = null;
                 inspectionContext_ = null;
+                gpuInspectionContext_ = null;
                 frame_ = null;
             }
         }

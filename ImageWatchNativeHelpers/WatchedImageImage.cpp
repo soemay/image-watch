@@ -10,6 +10,7 @@ using namespace Microsoft::Research::NativeImage;
 void Microsoft::ImageWatch::WatchedImageImage::Initialize(
 	String^ nativeType, UInt64 objectAddress,
 	Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ inspectionContext,
+	Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^ gpuInspectionContext,
 	Microsoft::VisualStudio::Debugger::CallStack::DkmStackWalkFrame^ frame,
 	Microsoft::VisualStudio::Debugger::DkmProcess^ process)
 {
@@ -19,6 +20,7 @@ void Microsoft::ImageWatch::WatchedImageImage::Initialize(
 	objectAddress_ = objectAddress;
 	
 	inspectionContext_ = inspectionContext;
+	gpuInspectionContext_ = gpuInspectionContext;
 	frame_ = frame;
 	process_ = process;
 }
@@ -37,6 +39,12 @@ Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^
 	Microsoft::ImageWatch::WatchedImageImage::InspectionContext::get()
 {
 	return inspectionContext_;
+}
+
+Microsoft::VisualStudio::Debugger::Evaluation::DkmInspectionContext^
+	Microsoft::ImageWatch::WatchedImageImage::GpuInspectionContext::get()
+{
+	return gpuInspectionContext_;
 }
 
 Microsoft::VisualStudio::Debugger::CallStack::DkmStackWalkFrame^

@@ -166,12 +166,18 @@ namespace Microsoft.ImageWatch.Interface
                 (image as WatchedImageImage).Initialize(
                     info.Args[0] as string, (UInt64)info.Args[1],
                     MyToolWindow.TheController.InspectionContext,
+                    MyToolWindow.TheController.GpuInspectionContext,
                     MyToolWindow.TheController.Frame,
                     MyToolWindow.TheController.Process);
 
                 if (image is WatchedImageUserImage)
                 {
                     (image as WatchedImageUserImage).SetErrorLogAction(
+                        msg => ImageWatchPackage.Log(msg));
+                }
+                else if (image is WatchedImageGpuMat)
+                {
+                    (image as WatchedImageGpuMat).SetErrorLogAction(
                         msg => ImageWatchPackage.Log(msg));
                 }
             }
