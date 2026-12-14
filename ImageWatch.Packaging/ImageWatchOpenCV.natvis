@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
-  <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" MenuName="Add to Image Watch (Fork)"/>
+  <UIVisualizer ServiceId="{c5308637-c05a-455d-b2c8-1bb240372015}" Id="1" MenuName="Add to Image Watch (Fork)"/>
 
   <!-- OpenCV cv::Mat -->
 
   <Type Name="cv::Mat">
     <AlternativeType Name="cv::Mat_&lt;*&gt;"/>
-    <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
+    <UIVisualizer ServiceId="{c5308637-c05a-455d-b2c8-1bb240372015}" Id="1" />
   </Type>
 
   <Type Name="cv::Mat">
@@ -64,7 +64,7 @@
   <!-- OpenCV cv::cuda::GpuMat -->
 
   <Type Name="cv::cuda::GpuMat">
-    <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
+    <UIVisualizer ServiceId="{c5308637-c05a-455d-b2c8-1bb240372015}" Id="1" />
   </Type>
 
   <Type Name="cv::cuda::GpuMat">
@@ -122,7 +122,7 @@
   <!-- OpenCV CvMat -->
 
   <Type Name="CvMat">
-    <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
+    <UIVisualizer ServiceId="{c5308637-c05a-455d-b2c8-1bb240372015}" Id="1" />
   </Type>
 
   <Type Name="CvMat">
@@ -169,7 +169,7 @@
   <!-- OpenCV _IplImage (interleaved data order only) -->
 
   <Type Name="_IplImage">
-    <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" />
+    <UIVisualizer ServiceId="{c5308637-c05a-455d-b2c8-1bb240372015}" Id="1" />
   </Type>
 
   <Type Name="_IplImage">

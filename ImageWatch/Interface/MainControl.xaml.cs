@@ -181,12 +181,12 @@ namespace Microsoft.ImageWatch.Interface
 
         private void HelpButton_Click(object sender, RoutedEventArgs e)
         {
-            var url = ImageWatchPackage.Config.HelpPageURL;
+            var url = ImageWatchForkPackage.Config.HelpPageURL;
 
             if (!string.IsNullOrWhiteSpace(url))
             {
                 if (!url.StartsWith("http") && !System.IO.File.Exists(url))
-                    url = ImageWatchPackage.Config.DefaultHelpPageURL;
+                    url = ImageWatchForkPackage.Config.DefaultHelpPageURL;
                 
                 Process.Start(url);
             }

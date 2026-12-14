@@ -42,10 +42,10 @@ namespace Microsoft.ImageWatch
             // add internal user types
             AddUserTypes(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), overrideName: null);
 
-            AddUserTypes(ImageWatchPackage.DefaultVisualizerPath, "DefaultVisualizerPathType");
+            AddUserTypes(ImageWatchForkPackage.DefaultVisualizerPath, "DefaultVisualizerPathType");
 
             if (enableUserTypes)
-                AddUserTypes(ImageWatchPackage.UserPath, "UserType");
+                AddUserTypes(ImageWatchForkPackage.UserPath, "UserType");
 
             // operation types
             AddOperator("band", typeof(WatchedImageBandOp));

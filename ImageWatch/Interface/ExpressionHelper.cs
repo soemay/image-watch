@@ -173,12 +173,12 @@ namespace Microsoft.ImageWatch.Interface
                 if (image is WatchedImageUserImage)
                 {
                     (image as WatchedImageUserImage).SetErrorLogAction(
-                        msg => ImageWatchPackage.Log(msg));
+                        msg => ImageWatchForkPackage.Log(msg));
                 }
                 else if (image is WatchedImageGpuMat)
                 {
                     (image as WatchedImageGpuMat).SetErrorLogAction(
-                        msg => ImageWatchPackage.Log(msg));
+                        msg => ImageWatchForkPackage.Log(msg));
                 }
             }
             else if (image is WatchedImageOperator)

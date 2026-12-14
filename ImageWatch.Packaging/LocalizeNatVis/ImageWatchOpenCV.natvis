@@ -5,5 +5,5 @@
     <_locTag _locAttrData="MenuName">UIVisualizer</_locTag>
   </_locDefinition>
 
-  <UIVisualizer ServiceId="{A452AFEA-3DF6-46BB-9177-C0B08F318025}" Id="1" MenuName="Add to Image Watch (Fork)"/>
+  <UIVisualizer ServiceId="{c5308637-c05a-455d-b2c8-1bb240372015}" Id="1" MenuName="Add to Image Watch (Fork)"/>
 </AutoVisualizer>

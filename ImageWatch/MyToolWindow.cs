@@ -25,7 +25,7 @@ namespace Microsoft.ImageWatch
     /// This class derives from the ToolWindowPane class provided from the MPF in order to use its 
     /// implementation of the IVsUIElementPane interface.
     /// </summary>
-    [Guid("3abea8e9-72f5-4294-b206-20a0eb527cf2")]
+    [Guid("86331c73-9cc0-41ce-be15-f64965830ad7")]
     public class MyToolWindow : ToolWindowPane
     {
         public static object FindResource(string name)
@@ -58,8 +58,8 @@ namespace Microsoft.ImageWatch
 
             TheController = new Controller();
 
-            if (!string.IsNullOrEmpty(ImageWatchPackage.InitError))
-                TheController.ErrorState = ImageWatchPackage.InitError;
+            if (!string.IsNullOrEmpty(ImageWatchForkPackage.InitError))
+                TheController.ErrorState = ImageWatchForkPackage.InitError;
 
             // This is the user control hosted by the tool window; Note that, even if this class implements IDisposable,
             // we are not calling Dispose on this object. This is because ToolWindowPane calls Dispose on 

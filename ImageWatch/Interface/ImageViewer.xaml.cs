@@ -223,7 +223,7 @@ namespace Microsoft.ImageWatch.Interface
         private void ContextMenu_HexDisplayChecked(object sender,
            RoutedEventArgs e)
         {
-            var dte = ImageWatchPackage.DTE;
+            var dte = ImageWatchForkPackage.DTE;
             if (dte == null || dte.Debugger == null)
                 return;
 
@@ -236,7 +236,7 @@ namespace Microsoft.ImageWatch.Interface
         private void ContextMenu_HexDisplayUnchecked(object sender,
             RoutedEventArgs e)
         {
-            var dte = ImageWatchPackage.DTE;
+            var dte = ImageWatchForkPackage.DTE;
             if (dte == null || dte.Debugger == null)
                 return;
 
@@ -248,7 +248,7 @@ namespace Microsoft.ImageWatch.Interface
 
         private void ContextMenu_Opening(object sender, RoutedEventArgs e)
         {
-            var dte = ImageWatchPackage.DTE;
+            var dte = ImageWatchForkPackage.DTE;
             if (dte != null && dte.Debugger != null)
                 hexDisplay.IsChecked = dte.Debugger.HexDisplayMode;
 
@@ -568,7 +568,7 @@ namespace Microsoft.ImageWatch.Interface
             bool forceShort = false)
         {
             bool hexMode = false;
-            var dte = ImageWatchPackage.DTE;
+            var dte = ImageWatchForkPackage.DTE;
             hexMode = dte != null && dte.Debugger != null && 
                 dte.Debugger.HexDisplayMode;
 

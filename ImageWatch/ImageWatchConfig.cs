@@ -20,7 +20,7 @@ namespace Microsoft.ImageWatch
             // check if config exists
             try
             {
-                var path = Path.Combine(ImageWatchPackage.UserPath,
+                var path = Path.Combine(ImageWatchForkPackage.UserPath,
                     "ImageWatch.config");
 
                 if (!File.Exists(path))

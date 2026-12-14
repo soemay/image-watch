@@ -87,10 +87,10 @@
 
   <Symbols>
     <!-- This is the package guid. -->
-    <GuidSymbol name="guidImageWatchPkg" value="{baf7d0ae-c17e-493f-9c42-cd01b6f60b6d}" />
+    <GuidSymbol name="guidImageWatchPkg" value="{86da6c32-c899-4ad6-919c-a2f8fb680112}" />
     
     <!-- This is the guid used to group the menu commands together -->
-    <GuidSymbol name="guidImageWatchCmdSet" value="{7ad22386-e925-45ae-80d6-84bd790a79a2}">
+    <GuidSymbol name="guidImageWatchCmdSet" value="{c24e7e66-b3d7-4348-98fe-40d9c23c1526}">
 
       <IDSymbol name="MyMenuGroup" value="0x1020" />
       <IDSymbol name="cmdidImageWatch" value="0x0101" />
@@ -98,7 +98,7 @@
     
     
     
-    <GuidSymbol name="guidImages" value="{84aa2e82-43a8-43cf-894d-a1b8449932fa}" >
+    <GuidSymbol name="guidImages" value="{ead2ca26-0a22-484d-81de-d1ce47b5409e}" >
       <IDSymbol name="bmpPic1" value="1" />
       <IDSymbol name="bmpPic2" value="2" />
       <IDSymbol name="bmpPicSearch" value="3" />

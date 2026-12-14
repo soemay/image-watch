@@ -14,7 +14,7 @@ namespace Microsoft.ImageWatch
     {
         static void Log(string msg)
         {
-            ImageWatchPackage.Log(msg);
+            ImageWatchForkPackage.Log(msg);
         }
 
         static bool CheckAttribute(XElement e, string name, string value,
@@ -39,7 +39,7 @@ namespace Microsoft.ImageWatch
                 return e.Elements()
                     .Where(x => x.Name.LocalName == "UIVisualizer")
                     .Where(x => CheckAttribute(x, "ServiceId",
-                        "{A452AFEA-3DF6-46BB-9177-C0B08F318025}", true))
+                        "{c5308637-c05a-455d-b2c8-1bb240372015}", true))
                     .Where(x => CheckAttribute(x, "Id", "1", true))
                     .Count() > 0;
             }

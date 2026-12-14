@@ -6,9 +6,9 @@ namespace Microsoft.ImageWatch
 {
     static class GuidList
     {
-        public const string guidImageWatchPkgString = "baf7d0ae-c17e-493f-9c42-cd01b6f60b6d";
-        public const string guidImageWatchCmdSetString = "7ad22386-e925-45ae-80d6-84bd790a79a2";
-        public const string guidToolWindowPersistanceString = "3abea8e9-72f5-4294-b206-20a0eb527cf2";
+        public const string guidImageWatchPkgString = "86da6c32-c899-4ad6-919c-a2f8fb680112";
+        public const string guidImageWatchCmdSetString = "c24e7e66-b3d7-4348-98fe-40d9c23c1526";
+        public const string guidToolWindowPersistanceString = "86331c73-9cc0-41ce-be15-f64965830ad7";
 
         public static readonly Guid guidImageWatchCmdSet = new Guid(guidImageWatchCmdSetString);
     };

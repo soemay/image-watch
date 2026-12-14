@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 
 namespace Microsoft.ImageWatch
 {
-    [Guid("2CE087F4-6AB3-4BA7-AA66-1069C2F42AE3")]
+    [Guid("5505e8af-98bf-4e32-bf09-0c9309eb7e0c")]
     public interface IImageWatchAddWatchService 
     {
         void AddWatch(string expression);        
@@ -35,7 +35,7 @@ namespace Microsoft.ImageWatch
 
         public void AddWatch(string expression)
         {
-            ImageWatchPackage.ShowToolWindow();
+            ImageWatchForkPackage.ShowToolWindow();
             OnAdd(expression);
         }
     }

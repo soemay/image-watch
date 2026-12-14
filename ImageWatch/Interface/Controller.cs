@@ -33,8 +33,8 @@ namespace Microsoft.ImageWatch.Interface
             // NOTE: need to keep references of BOTH these COM objects, 
             // otherwise event handler registration is deleted when event
             // object goes out of scope!
-            System.Diagnostics.Debug.Assert(ImageWatchPackage.DTE != null);
-            events_ = ImageWatchPackage.DTE.Events;
+            System.Diagnostics.Debug.Assert(ImageWatchForkPackage.DTE != null);
+            events_ = ImageWatchForkPackage.DTE.Events;
             dbgEvents_ = events_.DebuggerEvents;
 
             dbgEvents_.OnContextChanged += DebuggerEvents_OnContextChanged;
@@ -42,7 +42,7 @@ namespace Microsoft.ImageWatch.Interface
             dbgEvents_.OnEnterRunMode += DebuggerEvents_OnEnterRunMode;
             dbgEvents_.OnEnterDesignMode += DebuggerEvents_OnEnterDesignMode;
                         
-            ImageWatchPackage.AddWatchService.Add += AddWatchService_Add;
+            ImageWatchForkPackage.AddWatchService.Add += AddWatchService_Add;
 
             runModeTimer.Interval = TimeSpan.FromSeconds(1.0);
             runModeTimer.Tick += runModeTimer_Tick;
@@ -50,9 +50,9 @@ namespace Microsoft.ImageWatch.Interface
 
         public void FirstTimeEnterBreakMode()
         {
-            ImageWatchPackage.InitializeTypes();
+            ImageWatchForkPackage.InitializeTypes();
 
-            var dbg = ImageWatchPackage.DTE.Debugger;
+            var dbg = ImageWatchForkPackage.DTE.Debugger;
             if (dbg != null &&
                 dbg.CurrentMode == EnvDTE.dbgDebugMode.dbgBreakMode)
             {
@@ -117,7 +117,7 @@ namespace Microsoft.ImageWatch.Interface
 
             try
             {
-                var sf = ImageWatchPackage.DTE.Debugger.CurrentStackFrame;
+                var sf = ImageWatchForkPackage.DTE.Debugger.CurrentStackFrame;
                 if (sf == null)
                     return;
 
@@ -522,12 +522,12 @@ namespace Microsoft.ImageWatch.Interface
 
         void UpdateLocalsList()
         {
-            if (ImageWatchPackage.DTE == null)
+            if (ImageWatchForkPackage.DTE == null)
                 return;
 
             List<string> newItems = new List<string>();
             foreach (EnvDTE.Expression expr in
-                ImageWatchPackage.DTE.Debugger.CurrentStackFrame.Locals)
+                ImageWatchForkPackage.DTE.Debugger.CurrentStackFrame.Locals)
             {
                 if (WatchedImageTypeMap.GetImageType(
                     expr.Type.TrimEnd(" &*^".ToCharArray())) != null)
@@ -605,7 +605,7 @@ namespace Microsoft.ImageWatch.Interface
                     Reason);
 #endif
 
-                ImageWatchPackage.InitializeTypes();
+                ImageWatchForkPackage.InitializeTypes();
             }
 
             ClearDebuggingContext();

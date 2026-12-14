@@ -32,7 +32,7 @@ namespace Microsoft.ImageWatch.Interface
             }
 
             string defaultExt = "";
-            if (ImageWatchPackage.Config.EnableMicrosoftInternalTypes)
+            if (ImageWatchForkPackage.Config.EnableMicrosoftInternalTypes)
             {
                 defaultExt = ".vti";
                 formats.Add("VisionTools Image (original format, lossless)|.vti");

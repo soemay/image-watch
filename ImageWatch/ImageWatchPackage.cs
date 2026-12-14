@@ -66,10 +66,10 @@ namespace Microsoft.ImageWatch
         }
     }*/
 
-    [Guid("A452AFEA-3DF6-46BB-9177-C0B08F318025")]
+    [Guid("c5308637-c05a-455d-b2c8-1bb240372015")]
     public interface IImageWatchVisualizerService { }
 
-    [ProvideService(typeof(IImageWatchVisualizerService), ServiceName = "ImageWatchVisualizerService")]
+    [ProvideService(typeof(IImageWatchVisualizerService), ServiceName = "ImageWatchForkVisualizerService")]
     /// <summary>
     /// This is the class that implements the package exposed by this assembly.
     ///
@@ -86,15 +86,15 @@ namespace Microsoft.ImageWatch
     [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
     // This attribute is used to register the information needed to show this package
     // in the Help/About dialog of Visual Studio.
-    [InstalledProductRegistration("#110", "#112", "1.0", IconResourceID = 400)]
+    [InstalledProductRegistration("#110", "#112", "2.0.0-beta", IconResourceID = 400)]
     // This attribute is needed to let the shell know that this package exposes some menus.
     [ProvideMenuResource("Menus.ctmenu", 1)]
     // This attribute registers a tool window exposed by this package.
     [ProvideToolWindow(typeof(MyToolWindow))]
-    [ProvideService(typeof(IImageWatchAddWatchService), ServiceName = "ImageWatchAddWatchService")]
+    [ProvideService(typeof(IImageWatchAddWatchService), ServiceName = "ImageWatchForkAddWatchService")]
     [Guid(GuidList.guidImageWatchPkgString)]
     //[ProvideOptionPage(typeof(OptionPageGrid), "Image Watch", "Misc", 0, 0, true)]
-    public sealed class ImageWatchPackage : AsyncPackage, IVsDebuggerEvents, IVsShellPropertyEvents
+    public sealed class ImageWatchForkPackage : AsyncPackage, IVsDebuggerEvents, IVsShellPropertyEvents
     {
         public static string InitError { get; private set; }
 
@@ -105,19 +105,19 @@ namespace Microsoft.ImageWatch
         /// not sited yet inside Visual Studio environment. The place to do all the other 
         /// initialization is the Initialize method.
         /// </summary>
-        public ImageWatchPackage()
+        public ImageWatchForkPackage()
         {
             Package = this;
         }
 
         public static void InitializeTypes()
         {
-            ImageWatchPackage.ClearLog();
-            ImageWatchPackage.Log(DateTime.Now.ToLocalTime().ToString());
+            ImageWatchForkPackage.ClearLog();
+            ImageWatchForkPackage.Log(DateTime.Now.ToLocalTime().ToString());
 
             WatchedImageTypeMap.Initialize(
-                ImageWatchPackage.Config != null ?
-                ImageWatchPackage.Config.EnableMicrosoftInternalTypes
+                ImageWatchForkPackage.Config != null ?
+                ImageWatchForkPackage.Config.EnableMicrosoftInternalTypes
                 : false, true);
         }
 
@@ -244,7 +244,7 @@ namespace Microsoft.ImageWatch
 
         }
 
-        public static ImageWatchPackage Package { get; private set; }
+        public static ImageWatchForkPackage Package { get; private set; }
 
         public static void ShowToolWindow()
         {
