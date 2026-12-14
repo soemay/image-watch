@@ -8,7 +8,7 @@ Quick Start: Simply break in the debugger and select View > Other Windows > Imag
 
 This extension is based on the official Image Watch code, which Microsoft has open-sourced in April 2026 and the fork https://github.com/patrikhuber/image-watch. As the official Microsoft repository is archive-only (Microsoft discontinued the extension), development has continued in the fork at https://github.com/soemay/image-watch. 
 
-In this first release (2.0.0) of the new fork, the following things were fixed/added:
+In this first release (2.0.0-beta) of the new fork, the following things were fixed/added:
 
 
 Supported target platforms: Windows on x86/x64.
