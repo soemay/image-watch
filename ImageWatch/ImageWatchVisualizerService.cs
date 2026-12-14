@@ -12,6 +12,8 @@ namespace Microsoft.ImageWatch
     {
         public int DisplayValue(uint ownerHwnd, uint visualizerId, IDebugProperty3 debugProperty)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             int hr = VSConstants.S_OK;
 
             DEBUG_PROPERTY_INFO[] propertyInfo = new DEBUG_PROPERTY_INFO[1];

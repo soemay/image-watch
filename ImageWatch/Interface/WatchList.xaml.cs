@@ -5,6 +5,8 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Threading.Tasks;
+using Microsoft.VisualStudio.Shell;
 
 namespace Microsoft.ImageWatch.Interface
 {
@@ -226,13 +228,15 @@ namespace Microsoft.ImageWatch.Interface
                     if (controller != null && SelectedItem != null)
                         controller.AddToWatchList(text);
 
-                    Dispatcher.BeginInvoke(new Action(() =>
+                    _ = ThreadHelper.JoinableTaskFactory.RunAsync(async () =>
                         {
+                            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+                            await Task.Yield();
                             UpdateLayout();
                             SelectedIndex = index;
                             if (!lostFocus)
                                 FocusSelectedItem();
-                        }));
+                        });
                 }
             }
             else

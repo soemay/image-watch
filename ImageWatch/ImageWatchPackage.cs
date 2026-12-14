@@ -128,6 +128,8 @@ namespace Microsoft.ImageWatch
         /// </summary>
         private void ShowToolWindow(object sender, EventArgs e)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             // Get the instance number 0 of this tool window. This window is single instance so this instance
             // is actually the only one.
             // The last flag is set to true so that if the tool window does not exists it will be created.
@@ -171,13 +173,16 @@ namespace Microsoft.ImageWatch
 
             if (serviceContainer != null)
             {
-                serviceContainer.AddService(typeof(IImageWatchVisualizerService), new AsyncServiceCreatorCallback(CreateImageWatchVisualizerService), true);
-                serviceContainer.AddService(typeof(IImageWatchAddWatchService), new AsyncServiceCreatorCallback(CreateAddWatchService), true);
+                serviceContainer.AddService(typeof(IImageWatchVisualizerService), new AsyncServiceCreatorCallback(CreateImageWatchVisualizerServiceAsync), true);
+                serviceContainer.AddService(typeof(IImageWatchAddWatchService), new AsyncServiceCreatorCallback(CreateAddWatchServiceAsync), true);
             }
 
             object dte = await GetServiceAsync(typeof(Microsoft.VisualStudio.Shell.Interop.SDTE));
+            await this.JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
             if (dte != null)
             {
+                dte_ = (EnvDTE.DTE)dte;
+                InitializePaths(dte_);
                 Config = new ImageWatchConfig();
 
                 NativeImageHelpers.SetImageCacheMaxMemoryUsageAbsolute(
@@ -194,18 +199,17 @@ namespace Microsoft.ImageWatch
                 }
             }
 
-            await this.JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
             var debugger = await this.GetServiceAsync<SVsShellDebugger, IVsDebugger>();
             debugger.AdviseDebuggerEvents(this, out _);
         }
         #endregion
 
-        private System.Threading.Tasks.Task<object> CreateImageWatchVisualizerService(IAsyncServiceContainer container, CancellationToken cancellationToken, Type serviceType)
+        private System.Threading.Tasks.Task<object> CreateImageWatchVisualizerServiceAsync(IAsyncServiceContainer container, CancellationToken cancellationToken, Type serviceType)
         {
             return System.Threading.Tasks.Task.FromResult<object>(new ImageWatchVisualizerService());
         }
 
-        private System.Threading.Tasks.Task<object> CreateAddWatchService(IAsyncServiceContainer container, CancellationToken cancellationToken, Type serviceType)
+        private System.Threading.Tasks.Task<object> CreateAddWatchServiceAsync(IAsyncServiceContainer container, CancellationToken cancellationToken, Type serviceType)
         {
             return System.Threading.Tasks.Task.FromResult<object>(AddWatchService);
         }
@@ -220,11 +224,20 @@ namespace Microsoft.ImageWatch
         // see http://blogs.msdn.com/b/vsxteam/archive/2008/06/09/dr-ex-why-does-getservice-typeof-envdte-dte-return-null.aspx
         public int OnShellPropertyChange(int propid, object var)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             if ((int)__VSSPROPID.VSSPROPID_Zombie == propid)
             {
                 if ((bool)var == false)
                 {
                     // finish initialization
+                    if (dte_ == null)
+                    {
+                        dte_ = GetService(typeof(SDTE)) as EnvDTE.DTE;
+                        if (dte_ != null)
+                            InitializePaths(dte_);
+                    }
+
                     Config = new ImageWatchConfig();
 
                     NativeImageHelpers.SetImageCacheMaxMemoryUsageAbsolute(
@@ -248,8 +261,14 @@ namespace Microsoft.ImageWatch
 
         public static void ShowToolWindow()
         {
-            if (Package != null)
+            if (Package == null)
+                return;
+
+            ThreadHelper.JoinableTaskFactory.Run(async delegate
+            {
+                await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
                 Package.ShowToolWindow(null, null);
+            });
         }
 
         static EnvDTE.DTE dte_;
@@ -257,17 +276,6 @@ namespace Microsoft.ImageWatch
         {
             get
             {
-                if (dte_ == null)
-                {
-                    try
-                    {
-                        dte_ = (EnvDTE.DTE)GetGlobalService(typeof(EnvDTE.DTE));
-                    }
-                    catch (Exception)
-                    {
-                    }
-                }
-
                 return dte_;
             }
         }
@@ -276,40 +284,50 @@ namespace Microsoft.ImageWatch
 
         public static ImageWatchAddWatchService AddWatchService = new ImageWatchAddWatchService();
 
+        private static string userPath_;
+        private static string defaultVisualizerPath_;
+
+        private static void InitializePaths(EnvDTE.DTE dte)
+        {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
+            try
+            {
+                var location = (string)Registry.CurrentUser
+                    .OpenSubKey(dte.RegistryRoot)
+                    ?.GetValue("VisualStudioLocation");
+                userPath_ = location == null
+                    ? null
+                    : Path.Combine(location, "Visualizers");
+            }
+            catch (Exception)
+            {
+                userPath_ = null;
+            }
+
+            try
+            {
+                var shellFolder = (string)Registry.CurrentUser
+                    .OpenSubKey(dte.RegistryRoot + "_Config")
+                    ?.GetValue("ShellFolder");
+                defaultVisualizerPath_ = shellFolder == null
+                    ? null
+                    : Path.Combine(shellFolder, @"Common7\Packages\Debugger\Visualizers");
+            }
+            catch (Exception)
+            {
+                defaultVisualizerPath_ = null;
+            }
+        }
+
         public static string UserPath
         {
-            get
-            {
-                try
-                {
-                    var rr = DTE.RegistryRoot;
-                    string v = (string)Registry.CurrentUser.OpenSubKey(rr)
-                        .GetValue("VisualStudioLocation");
-
-                    return Path.Combine(v, "Visualizers");
-                }
-                catch (Exception)
-                {
-                    return null;
-                }
-            }
+            get { return userPath_; }
         }
 
         public static string DefaultVisualizerPath
         {
-            get
-            {
-                try
-                {
-                    var rr = DTE.RegistryRoot;
-                    return Path.Combine((string) Registry.CurrentUser.OpenSubKey(rr + "_Config")
-                        .GetValue("ShellFolder"), @"Common7\Packages\Debugger\Visualizers");
-                }
-                catch (Exception)
-                {
-                    return null;
-                }
-            }
+            get { return defaultVisualizerPath_; }
         }
 
         static string LogPath

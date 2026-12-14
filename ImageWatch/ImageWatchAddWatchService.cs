@@ -35,6 +35,8 @@ namespace Microsoft.ImageWatch
 
         public void AddWatch(string expression)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             ImageWatchForkPackage.ShowToolWindow();
             OnAdd(expression);
         }

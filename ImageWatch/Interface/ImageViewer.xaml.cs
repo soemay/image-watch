@@ -14,6 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.ComponentModel;
 using System.Globalization;
+using Microsoft.VisualStudio.Shell;
 
 namespace Microsoft.ImageWatch.Interface
 {
@@ -22,6 +23,8 @@ namespace Microsoft.ImageWatch.Interface
     /// </summary>
     public partial class ImageViewer : UserControl
     {
+        private bool hexDisplayMode_;
+
         public ImageViewer()
         {
             InitializeComponent();
@@ -223,11 +226,14 @@ namespace Microsoft.ImageWatch.Interface
         private void ContextMenu_HexDisplayChecked(object sender,
            RoutedEventArgs e)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             var dte = ImageWatchForkPackage.DTE;
             if (dte == null || dte.Debugger == null)
                 return;
 
             dte.Debugger.HexDisplayMode = true;
+            hexDisplayMode_ = true;
 
             UpdateStatusBar();
             UpdateValueGrid();
@@ -236,11 +242,14 @@ namespace Microsoft.ImageWatch.Interface
         private void ContextMenu_HexDisplayUnchecked(object sender,
             RoutedEventArgs e)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             var dte = ImageWatchForkPackage.DTE;
             if (dte == null || dte.Debugger == null)
                 return;
 
             dte.Debugger.HexDisplayMode = false;
+            hexDisplayMode_ = false;
 
             UpdateStatusBar();
             UpdateValueGrid();
@@ -248,9 +257,14 @@ namespace Microsoft.ImageWatch.Interface
 
         private void ContextMenu_Opening(object sender, RoutedEventArgs e)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             var dte = ImageWatchForkPackage.DTE;
             if (dte != null && dte.Debugger != null)
-                hexDisplay.IsChecked = dte.Debugger.HexDisplayMode;
+            {
+                hexDisplayMode_ = dte.Debugger.HexDisplayMode;
+                hexDisplay.IsChecked = hexDisplayMode_;
+            }
 
             WatchListFocusManager.IsOtherContextMenuActive = true;
 
@@ -563,16 +577,11 @@ namespace Microsoft.ImageWatch.Interface
             }           
         }
 
-        private static string MakePixelValueString(byte[] bytes, int offset,
+        private string MakePixelValueString(byte[] bytes, int offset,
             Microsoft.Research.NativeImage.NativePixelFormat pf,
             bool forceShort = false)
         {
-            bool hexMode = false;
-            var dte = ImageWatchForkPackage.DTE;
-            hexMode = dte != null && dte.Debugger != null && 
-                dte.Debugger.HexDisplayMode;
-
-            if (!hexMode || (forceShort && pf.NumBytesPerElement > 2))
+            if (!hexDisplayMode_ || (forceShort && pf.NumBytesPerElement > 2))
             {
                 return string.Format("{0}", RawPixelBytesToString(bytes,
                     offset * pf.NumBytesPerElement, pf.ElementFormat, 
@@ -636,7 +645,7 @@ namespace Microsoft.ImageWatch.Interface
             }*/
         }
 
-        private static string[] FormatPixelValues(WatchListItem item,
+        private string[] FormatPixelValues(WatchListItem item,
             Point srcPos)
         {
             if (item == null || item.Image == null

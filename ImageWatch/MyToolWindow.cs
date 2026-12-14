@@ -46,6 +46,8 @@ namespace Microsoft.ImageWatch
         public MyToolWindow() :
             base(null)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             // Set the window title reading it from the resources.
             this.Caption = Resources.ToolWindowTitle;
             // Set the image that will appear on the tab of the window frame

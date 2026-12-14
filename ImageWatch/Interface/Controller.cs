@@ -13,6 +13,7 @@ using Microsoft.VisualStudio.Debugger.Evaluation;
 using Microsoft.VisualStudio.Debugger.DefaultPort;
 using Microsoft.VisualStudio.Debugger.Symbols;
 using Microsoft.VisualStudio.Debugger.CallStack;
+using Microsoft.VisualStudio.Shell;
 
 namespace Microsoft.ImageWatch.Interface
 {
@@ -30,6 +31,8 @@ namespace Microsoft.ImageWatch.Interface
  
         public Controller()
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             // NOTE: need to keep references of BOTH these COM objects, 
             // otherwise event handler registration is deleted when event
             // object goes out of scope!
@@ -50,6 +53,8 @@ namespace Microsoft.ImageWatch.Interface
 
         public void FirstTimeEnterBreakMode()
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             ImageWatchForkPackage.InitializeTypes();
 
             var dbg = ImageWatchForkPackage.DTE.Debugger;
@@ -110,6 +115,8 @@ namespace Microsoft.ImageWatch.Interface
 
         private void SetDebuggingContext()
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             process_ = null;
             inspectionContext_ = null;
             gpuInspectionContext_ = null;
@@ -522,6 +529,8 @@ namespace Microsoft.ImageWatch.Interface
 
         void UpdateLocalsList()
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             if (ImageWatchForkPackage.DTE == null)
                 return;
 
@@ -630,6 +639,8 @@ namespace Microsoft.ImageWatch.Interface
 
         void OnEnterBreakMode()
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             runModeTimer.Stop();
             IsVSOutOfBreakModeForLonger = false;
             IsVSInBreakMode = true;
@@ -647,12 +658,16 @@ namespace Microsoft.ImageWatch.Interface
 
         private void DebuggerEvents_OnEnterBreakMode(dbgEventReason Reason, ref dbgExecutionAction ExecutionAction)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             SetDebuggingContext();
             OnEnterBreakMode();
         }
 
         private void DebuggerEvents_OnContextChanged(EnvDTE.Process NewProcess, EnvDTE.Program NewProgram, EnvDTE.Thread NewThread, EnvDTE.StackFrame NewStackFrame)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
+
             // this gets also called after Shift-F5 (stop debugging),
             // with NewStackFrame=null
             if (NewStackFrame == null)
