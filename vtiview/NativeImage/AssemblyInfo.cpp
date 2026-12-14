@@ -14,9 +14,9 @@ using namespace System::Security::Permissions;
 [assembly:AssemblyTitleAttribute("NativeImage")];
 [assembly:AssemblyDescriptionAttribute("")];
 [assembly:AssemblyConfigurationAttribute("")];
-[assembly:AssemblyCompanyAttribute("Microsoft")];
-[assembly:AssemblyProductAttribute("NativeImage")];
-[assembly:AssemblyCopyrightAttribute("Copyright (c) Microsoft 2011")];
+[assembly:AssemblyCompanyAttribute("SoeMay")];
+[assembly:AssemblyProductAttribute("Image Watch (Fork)")];
+[assembly:AssemblyCopyrightAttribute("Copyright (c) 2011-2026 Microsoft, Patrik Huber, soemay")];
 [assembly:AssemblyTrademarkAttribute("")];
 [assembly:AssemblyCultureAttribute("")];
 
@@ -31,7 +31,8 @@ using namespace System::Security::Permissions;
 // You can specify all the value or you can default the Revision and Build Numbers
 // by using the '*' as shown below:
 
-[assembly:AssemblyVersionAttribute("1.0.*")];
+[assembly:AssemblyVersionAttribute("2.0.0.0")];
+[assembly:AssemblyInformationalVersionAttribute("2.0.0-beta")];
 
 [assembly:ComVisible(false)];
 

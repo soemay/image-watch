@@ -12,9 +12,9 @@ using namespace System::Security::Permissions;
 [assembly:AssemblyTitleAttribute("ImageWatchNativeHelpers")];
 [assembly:AssemblyDescriptionAttribute("")];
 [assembly:AssemblyConfigurationAttribute("")];
-[assembly:AssemblyCompanyAttribute("Microsoft")];
-[assembly:AssemblyProductAttribute("ImageWatchNativeHelpers")];
-[assembly:AssemblyCopyrightAttribute("Copyright (c) Microsoft 2012")];
+[assembly:AssemblyCompanyAttribute("SoeMay")];
+[assembly:AssemblyProductAttribute("Image Watch (Fork)")];
+[assembly:AssemblyCopyrightAttribute("Copyright (c) 2012-2026 Microsoft, Patrik Huber, soemay")];
 [assembly:AssemblyTrademarkAttribute("")];
 [assembly:AssemblyCultureAttribute("")];
 

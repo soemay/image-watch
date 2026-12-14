@@ -2,7 +2,7 @@
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
     <Metadata>
         <Identity Id="SoeMay.ImageWatch" Version="2.0.0" Language="en-US" Publisher="SoeMay" />
-        <DisplayName>Image Watch 2.0.0-beta</DisplayName>
+        <DisplayName>Image Watch (Fork) 2.0.0-beta</DisplayName>
         <Description xml:space="preserve">Provides a watch window for visualizing in-memory images and matrix types when debugging native C++ code.</Description>
         <MoreInfo>https://github.com/soemay/image-watch</MoreInfo>
         <License>LICENSE.rtf</License>

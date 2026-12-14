@@ -1,4 +1,4 @@
-# Image Watch for Visual Studio
+# Image Watch (Fork) for Visual Studio
 
 Visual Studio extension providing a watch window for visualizing in-memory images (bitmaps) when debugging native C++ code.
 

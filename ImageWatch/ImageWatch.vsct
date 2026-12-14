@@ -61,7 +61,7 @@
         <Parent guid="guidSHLMainMenu" id="IDG_VS_WNDO_OTRWNDWS1"/>
         <Icon guid="guidImages" id="bmpPicSearch" />
         <Strings>
-          <ButtonText>Image Watch</ButtonText>
+          <ButtonText>Image Watch (Fork)</ButtonText>
         </Strings>
       </Button>
 

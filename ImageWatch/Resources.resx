@@ -190,7 +190,7 @@
     <value>[operator]</value>
   </data>
   <data name="ToolWindowTitle" xml:space="preserve">
-    <value>Image Watch</value>
+    <value>Image Watch (Fork)</value>
   </data>
   <data name="WatchRadioButton" xml:space="preserve">
     <value>Watch</value>
